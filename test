@@ -1,0 +1,66 @@
+# --- Git shortcuts ---
+alias gs='git status -sb'
+alias ga='git add .'
+alias gc='git commit -m'
+alias gpush='git push'
+alias gpull='git pull'
+alias gl='git log --oneline --graph --decorate --all'
+alias gco='git checkout'
+alias gb='git branch'
+
+# --- System helpers ---
+alias clr='clear'
+alias editbash='notepad ~/.bashrc'
+alias reloadbash='source ~/.bashrc && echo "✅ Bash config reloaded."'
+alias please='sudo $(history -p !!)'
+alias mkdircd='mkdir -p "$1" && cd "$1"'
+alias cdf='cd ~/Documents/Files'
+alias h='history'
+
+# --- Networking ---
+alias myip='curl ifconfig.me'
+alias pingg='ping google.com'
+alias flushdns='sudo systemd-resolve --flush-caches && echo "✅ DNS cache flushed."'
+alias wget='wget -c'
+alias curlget='curl -O'
+alias speedtest='speedtest-cli'
+alias traceroute='traceroute -I'
+alias nslookup='nslookup -type=any'
+alias nmapscan='nmap -sS -sV -O'
+alias netdiscover='netdiscover -r'
+alias ipinfo='curl ipinfo.io'
+alias dig='dig +nocmd +noall +answer'
+alias sshcopy='ssh-copy-id'
+
+# --- SSH and FTP shortcuts ---
+alias sshconnect='ssh -o StrictHostKeyChecking=no'
+alias ftpconnect='ftp -p'
+alias ftpsconnect='ftp -p -z ssl'
+alias sftpconnect='sftp -o StrictHostKeyChecking=no'
+alias sftpsconnect='sftp -o StrictHostKeyChecking=no -o Protocol=TLSv1.2'
+alias scpconnect='scp -o StrictHostKeyChecking=no'
+alias rsyncconnect='rsync -e "ssh -o StrictHostKeyChecking=no"'
+alias sshtunnel='ssh -L'
+alias sshreverse='ssh -R'
+
+
+# --- SSH Key Generation ---
+alias sshkeygen='ssh-keygen -t rsa -b 4096 -C "
+$(whoami)@$(hostname)"'
+alias sshkeygened25519='ssh-keygen -t ed25519 -C "$(whoami)@$(hostname)"'
+alias sshkeygenecdsa='ssh-keygen -t ecdsa -b 521 -C "$(whoami)@$(hostname)"'
+alias sshkeygenrsa='ssh-keygen -t rsa -b 8192 -C "$(whoami)@$(hostname)"'
+alias sshkeygenhelp='echo "Usage: sshkeygen[algorithm], where [algorithm] can be ed25519, ecdsa, rsa"'
+alias sshkeygenall='ssh-keygen -t ed25519 -C "$(whoami)@$(hostname)" && ssh-keygen -t ecdsa -b 521 -C "$(whoami)@$(hostname)" && ssh-keygen -t rsa -b 8192 -C "$(whoami)@$(hostname)" && echo "✅ All SSH keys generated."'
+alias sshkeygenlist='ls ~/.ssh/id_*'
+alias sshkeygenhelpall='echo "Available commands: sshkeygened25519, sshkeygenecdsa, sshkeygenrsa, sshkeygenall, sshkeygenlist"'
+alias sshkeygeninfo='echo "SSH Key Generation Aliases:
+- sshkeygened25519: Generate an Ed25519 SSH key.
+- sshkeygenecdsa: Generate an ECDSA SSH key with 521 bits.
+- sshkeygenrsa: Generate an RSA SSH key with 8192 bits.
+- sshkeygenall: Generate all three types of SSH keys.
+- sshkeygenlist: List all generated SSH keys.
+- sshkeygenhelpall: Show all available SSH key generation commands."'
+
+
+

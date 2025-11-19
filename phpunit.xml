@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+    bootstrap="tests/Pest.php"
+    cacheDirectory=".pest/cache"
+    colors="true"
+>
+    <php>
+        <env name="DB_DRIVER" value="sqlite"/>
+        <env name="DB_SQLITE_PATH" value=":memory:"/>
+    </php>
+    <testsuites>
+        <testsuite name="Pest">
+            <directory suffix=".php">tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

@@ -1,0 +1,43 @@
+{
+    "name": "texas-time/scheduler",
+    "description": "Scheduling dashboard for Hill Country real estate teams.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.1",
+        "ext-pdo": "*"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.16",
+        "pestphp/pest": "^3.0",
+        "phpstan/phpstan": "^1.11"
+    },
+    "autoload": {
+        "classmap": [
+            "app/"
+        ]
+    },
+    "autoload-dev": {
+        "classmap": [
+            "tests/"
+        ]
+    },
+    "scripts": {
+        "lint": [
+            "PHPSTAN_DISABLE_PARALLEL=1 php vendor/bin/phpstan analyse --configuration=phpstan.neon --memory-limit=512M --no-progress"
+        ],
+        "test": [
+            "@php vendor/bin/pest"
+        ],
+        "format": [
+            "@php vendor/bin/pint"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}

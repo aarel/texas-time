@@ -1,0 +1,20 @@
+{
+  "name": "texas-time",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hill Country scheduling dashboard (PHP MVC + FullCalendar).",
+  "scripts": {
+    "dev": "PHP_BIN=${PHP_BIN:-php}; \"$PHP_BIN\" -S 127.0.0.1:4173 -t public",
+    "lint": "composer lint",
+    "test": "composer test",
+    "format": "composer format",
+    "migrate": "PHP_BIN=${PHP_BIN:-php} scripts/migrate.php",
+    "seed": "PHP_BIN=${PHP_BIN:-php} scripts/seed.php"
+  },
+  "dependencies": {
+    "8": "^0.0.1",
+    "composer": "^4.1.0",
+    "js-yaml": "^4.1.0",
+    "php": "^1.1.0"
+  }
+}
